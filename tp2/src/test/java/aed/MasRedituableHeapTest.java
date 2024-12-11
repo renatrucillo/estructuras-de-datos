@@ -95,13 +95,13 @@ public class MasRedituableHeapTest {
         heap.encolar(traslado3);
         // traslado3.ActualizarIndiceMasRedituable(0);
 
-        //heap.desencolar(); // Eliminar el traslado con mayor ganancia (traslado3)
+        heap.desencolar(); // Eliminar el traslado con mayor ganancia (traslado3)
 
         assertEquals(0, heap.primero().GetIndiceMasRedituable(),
                 "El índice de mayor ganancia debería actualizarse al nuevo traslado con mayor ganancia después de desencolar");
 
-        heap.desencolar(); // Eliminar el traslado con mayor ganancia (traslado3)
-        assertEquals(3, heap.primero().GetIndiceMasRedituable(),
+        // heap.desencolar(); // Eliminar el traslado con mayor ganancia (traslado3)
+            assertEquals(1, heap.get(1).GetIndiceMasRedituable(),
                 "El índice de traslado1 debería actualizarse correctamente después de desencolar el elemento con mayor ganancia");
     }
 

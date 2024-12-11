@@ -40,7 +40,7 @@ public class InfoCiudades {
             mayorPerdidaActual = ciudades[masPerdida.get(0)].perdida();              // O(1)
         }
         ciudades[ciudad].cambiarPerdida(ciudades[ciudad].perdida() + valor);               // O(1)
-        actualizarPerdida(ciudad, mayorPerdidaActual);                                     // O(1)
+        actualizarCiudadesMayorPerdida(ciudad, mayorPerdidaActual);                                     // O(1)
         actualizarMayorSuperavit(ciudad);                                                  // O(1)
     }
 
@@ -59,7 +59,7 @@ public class InfoCiudades {
         this.masGanancia = masGananciaActual;
     }
 
-    private void actualizarPerdida(int ciudad, int mayorPerdida) {                         // O(1), ya que reinicia la lista de mayorPerdidaActual en caso de haber un nuevo valor máximo de pérdida 
+    private void actualizarCiudadesMayorPerdida(int ciudad, int mayorPerdida) {                         // O(1), ya que reinicia la lista de mayorPerdidaActual en caso de haber un nuevo valor máximo de pérdida 
         ArrayList<Integer> masPerdidaActual = this.masPerdida;
         if (masPerdidaActual.isEmpty()) {                                                  // O(1)
             masPerdidaActual.add(ciudad);                                                  // O(1) amortizado
@@ -93,7 +93,7 @@ public class InfoCiudades {
     //     actualizarListaMayorValor(this.masGanancia, ciudad, mayorGanancia, ciudades[ciudad].ganancia(), true);
     // }
 
-    // private void actualizarPerdida(int ciudad, int mayorPerdida) {
+    // private void actualizarCiudadesMayorPerdida(int ciudad, int mayorPerdida) {
     //     actualizarListaMayorValor(this.masPerdida, ciudad, mayorPerdida, ciudades[ciudad].perdida(), false);
     // }
 

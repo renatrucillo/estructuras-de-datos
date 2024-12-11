@@ -18,17 +18,18 @@ public class Heap<T> {
         this.tipo = tipo;
         this.altura = 0;
         this.cardinal = elems.length;
-        heapify(); // Construir el heap
+        heapify();
+        calcularAltura();
+
     }
 
-    private void heapify() {
-        // Suponiendo que el heap es de tipo max-heap
-        for (int i = (cardinal / 2) - 1; i >= 0; i--) {
-            downHeap(i);
+    private void heapify() { // o(n)
+        for (int i = (cardinal / 2) - 1; i >= 0; i--) { // o(n)
+            downHeap(i); // O(log n)
         }
     }
 
-    public void downHeap(int i) { // O(log n): igual a upHeap, pero bajando el elemento en vez de subirlo
+    public void downHeap(int i) { // O(log n)
         T value = heap.get(i); // O(1)
 
         while (i < cardinal / 2) { // Máximo (log n) iteraciones
@@ -80,8 +81,12 @@ public class Heap<T> {
         }
     }
 
-    public void calcularAltura() { // O(1)
-        altura = (int) Math.floor(Math.log(cardinal + 1) / Math.log(2));
+    // public void calcularAltura() { // O(1)
+    // altura = (int) Math.floor((Math.log(cardinal) / Math.log(2)) + 1);
+    // }
+
+    public void calcularAltura() {
+        this.altura = (int) Math.floor(Math.log(cardinal + 1) / Math.log(2));
     }
 
     public boolean isEmpty() { // O(1)
