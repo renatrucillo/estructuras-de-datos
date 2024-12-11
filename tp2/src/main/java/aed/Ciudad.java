@@ -7,6 +7,8 @@ public class Ciudad {
     private int perdida;
     private int indiceMasPerdida;
     private int indiceMasGanancia;
+    public int indiceMasSuperHabit;
+    public int superHabit;
 
     public Ciudad(int id, int ganancia, int perdida, int redituabilidad) { // O(1), inicializa las variables
         this.id = id;
@@ -18,11 +20,11 @@ public class Ciudad {
         this.ganancia = nuevoValor;
     }
 
-    public void cambiarPerdida(int nuevaPerdida) { // O(1), 
+    public void cambiarPerdida(int nuevaPerdida) { // O(1),
         this.perdida = nuevaPerdida;
     }
 
-    public int id() {   // O(1)
+    public int id() { // O(1)
         return this.id;
     }
 
@@ -30,23 +32,40 @@ public class Ciudad {
         return this.ganancia;
     }
 
-    public int perdida() {  // O(1)
+    public int perdida() { // O(1)
         return this.perdida;
     }
 
-    public void actualizarIndiceMasGanancia(int i) {    // O(1)
+    public int getSuperHabit() {
+        return this.superHabit;
+    }
+
+    public void actualizarSuperHabit() {
+        this.superHabit = ganancia - perdida;
+    }
+
+    public void actualizarIndiceMasGanancia(int i) { // O(1)
         this.indiceMasGanancia = i;
     }
 
-    public int GetIndiceMasGanancia(int i) {    // O(1)
+    public void ActualizarIndiceMasSuperHabit(int i) {
+        this.indiceMasSuperHabit = i;
+    }
+
+    public int GetIndiceMasSuperHabit() {
+        return indiceMasSuperHabit;
+    }
+
+    public int GetIndiceMasGanancia(int i) { // O(1)
         return indiceMasGanancia;
     }
 
     public void actualizarIndiceMasPerdida(int i) { // O(1)
         this.indiceMasPerdida = i;
     }
+
     public int GetIndiceMasPerdida(int i) { // O(1)
         return indiceMasPerdida;
-    }       
-    
+    }
+
 }

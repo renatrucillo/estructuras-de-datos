@@ -18,6 +18,9 @@ public class Heap<T> {
         this.tipo = tipo;
         this.altura = 0;
         this.cardinal = elems.length;
+        for (int i = 0; i < elems.length; i++) {
+            update(heap.get(i), i);
+        }
         heapify();
         calcularAltura();
 
@@ -65,7 +68,7 @@ public class Heap<T> {
         heap.add(value); // O(1)
         cardinal++;
         update(value, cardinal - 1); // O(1)
-        upHeap(cardinal - 1); // O(log n) aca ta el kilombo
+        upHeap(cardinal - 1); // O(log n)
         calcularAltura(); // O(1)
     }
 
@@ -81,9 +84,16 @@ public class Heap<T> {
         }
     }
 
-    // public void calcularAltura() { // O(1)
-    // altura = (int) Math.floor((Math.log(cardinal) / Math.log(2)) + 1);
-    // }
+    public void actualizarSuperHabit(T elem) {
+        if (elem instanceof Ciudad) {
+            Ciudad ciudad = (Ciudad) elem;
+            int index = ciudad.GetIndiceMasSuperHabit();
+            cambiar(index, 0);
+            desencolar(); // O(1)
+            ciudad.actualizarSuperHabit();
+            encolar(elem);
+        }
+    }
 
     public void calcularAltura() {
         this.altura = (int) Math.floor(Math.log(cardinal + 1) / Math.log(2));
@@ -138,6 +148,11 @@ public class Heap<T> {
                 traslado.ActualizarIndiceMasAntiguo(i); // O(1)
             } else if (tipo == 2) {
                 traslado.ActualizarIndiceMasRedituable(i); // O(1)
+            }
+        } else if (elem instanceof Ciudad) {
+            Ciudad Ciudad = (Ciudad) elem; // O(1)
+            if (tipo == 3) {
+                Ciudad.ActualizarIndiceMasSuperHabit(i); // O(1)
             }
         }
     }

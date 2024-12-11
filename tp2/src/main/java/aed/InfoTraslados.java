@@ -23,7 +23,8 @@ public class InfoTraslados {
 
         this.ComparableMasAntiguo = Comparator.comparingInt(Traslado::timestamp).reversed();      // O(1)
         this.HeapAntiguo = new Heap<>(ComparableMasAntiguo, 1, traslados);                        // O(log |T|), se inicializa el Heap
-        this.HeapRedituable = new Heap<>(ComparableMasRedituable, 2, traslados);                        // O(log |T|)
+        this.HeapRedituable = new Heap<>(ComparableMasRedituable, 2, traslados);  // O(log |T|)
+        this.cardinalTraslados = traslados.length;
     }
 
     public void agregar(Traslado traslado) {                                            // O(log(|T|))

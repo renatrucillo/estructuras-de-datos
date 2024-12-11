@@ -29,6 +29,13 @@ public class BestEffortTests {
         };
     }
 
+    // 2000, 6 => [6] 2000
+    // 1000, 1 => [6] 2000
+    // 1000, 1 => [6,1] 2000 2000
+    // 100, 0 => [6] 2000 1900
+    // 500, 4 => [6]
+    // 400, 0 => [6] 2000 1500
+
     void assertSetEquals(ArrayList<Integer> s1, ArrayList<Integer> s2) {
         assertEquals(s1.size(), s2.size());
         for (int e1 : s1) {
@@ -151,8 +158,12 @@ public class BestEffortTests {
         sis.despacharMasAntiguos(3);
         assertEquals(333, sis.gananciaPromedioPorTraslado());
 
+        // 1 4 2
+
         sis.despacharMasRedituables(3);
-        assertEquals(833, sis.gananciaPromedioPorTraslado());
+
+        // 7 5 6
+        assertEquals(833, sis.gananciaPromedioPorTraslado()); // 5000 4500
 
         Traslado[] nuevos = new Traslado[] {
                 new Traslado(8, 1, 2, 1452, 5),
@@ -204,6 +215,8 @@ public class BestEffortTests {
                 new Traslado(5, 4, 1, 1000, 1)
         };
         BestEffort sis = new BestEffort(this.cantCiudades, nuevos);
+
+        // id 5 id 4 id 3
 
         sis.despacharMasAntiguos(2);
         assertEquals(4, sis.ciudadConMayorSuperavit());
