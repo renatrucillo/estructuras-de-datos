@@ -84,14 +84,17 @@ public class Heap<T> {
         }
     }
 
+
+// a partir de ahora cambio cosaas
+
     public void actualizarSuperHabit(T elem) {
-        if (elem instanceof Ciudad) {
-            Ciudad ciudad = (Ciudad) elem;
-            int index = ciudad.GetIndiceMasSuperHabit();
-            cambiar(index, 0);
-            desencolar(); // O(1)
-            ciudad.actualizarSuperHabit();
-            encolar(elem);
+    if (elem instanceof Ciudad) {
+        Ciudad ciudad = (Ciudad) elem;
+        int index = ciudad.GetIndiceMasSuperHabit();
+        if (index >= 0 && index < cardinal) {
+            downHeap(index); // Reorganizar hacia abajo si es necesario
+            upHeap(index);   // Reorganizar hacia arriba si es necesario
+            }
         }
     }
 

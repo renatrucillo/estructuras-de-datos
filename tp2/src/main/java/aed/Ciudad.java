@@ -53,11 +53,11 @@ public class Ciudad {
     }
 
     public int GetIndiceMasSuperHabit() {
-        return indiceMasSuperHabit;
+        return this.indiceMasSuperHabit;
     }
 
     public int GetIndiceMasGanancia(int i) { // O(1)
-        return indiceMasGanancia;
+        return this.indiceMasGanancia;
     }
 
     public void actualizarIndiceMasPerdida(int i) { // O(1)
@@ -65,7 +65,7 @@ public class Ciudad {
     }
 
     public int GetIndiceMasPerdida(int i) { // O(1)
-        return indiceMasPerdida;
+        return this.indiceMasPerdida;
     }
 
 }

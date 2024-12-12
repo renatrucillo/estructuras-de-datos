@@ -189,7 +189,7 @@ public class BestEffortTests {
                 new Traslado(2, 2, 1, 41, 4),
                 new Traslado(3, 3, 4, 100, 3),
                 new Traslado(4, 1, 2, 30, 2),
-                new Traslado(5, 2, 1, 90, 1)
+                new Traslado(5, 2, 1, 90, 1)      // despacho nro 1
         };
         BestEffort sis = new BestEffort(this.cantCiudades, nuevos);
 
@@ -210,11 +210,11 @@ public class BestEffortTests {
     @Test
     void mayor_superavit_recibe_perdida() {
         Traslado[] nuevos = new Traslado[] {
-                new Traslado(3, 2, 4, 200, 3),
-                new Traslado(4, 3, 2, 900, 2),
-                new Traslado(5, 4, 1, 1000, 1)
+                new Traslado(3, 2, 4, 200, 3),   //despacho nro 3
+                new Traslado(4, 3, 2, 900, 2),  // despacho nro 2
+                new Traslado(5, 4, 1, 1000, 1)  //despacho nro 1
         };
-        BestEffort sis = new BestEffort(this.cantCiudades, nuevos);
+        BestEffort sis = new BestEffort(5, nuevos);
 
         // id 5 id 4 id 3
 
@@ -224,4 +224,6 @@ public class BestEffortTests {
         sis.despacharMasAntiguos(1);
         assertEquals(3, sis.ciudadConMayorSuperavit());
     }
+
+
 }

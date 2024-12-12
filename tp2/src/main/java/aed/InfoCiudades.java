@@ -5,7 +5,7 @@ import java.util.Comparator;
 
 public class InfoCiudades {
 
-    private Ciudad[] ciudades;
+    public Ciudad[] ciudades;
     private ArrayList<Integer> masPerdida;
     private ArrayList<Integer> masGanancia;
     private Heap<Ciudad> heapSuperHabit;
@@ -37,6 +37,7 @@ public class InfoCiudades {
             mayorGananciaActual = ciudades[masGanancia.get(0)].ganancia(); // O(1)
         }
         ciudades[ciudad].cambiarGanancia(ciudades[ciudad].ganancia() + valor); // O(1)
+        ciudades[ciudad].actualizarSuperHabit(); // Asegurarnos de actualizar el superávit
         heapSuperHabit.actualizarSuperHabit(ciudades[ciudad]);
         actualizarCiudadesMayorGanancia(ciudad, mayorGananciaActual); // O(1)
     }
@@ -47,6 +48,7 @@ public class InfoCiudades {
             mayorPerdidaActual = ciudades[masPerdida.get(0)].perdida(); // O(1)
         }
         ciudades[ciudad].cambiarPerdida(ciudades[ciudad].perdida() + valor); // O(1)
+        ciudades[ciudad].actualizarSuperHabit(); // Asegurarnos de actualizar el superávit
         heapSuperHabit.actualizarSuperHabit(ciudades[ciudad]);
         actualizarCiudadesMayorPerdida(ciudad, mayorPerdidaActual); // O(1)
 
